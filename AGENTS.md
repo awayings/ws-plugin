@@ -56,8 +56,3 @@ DSH 插件 / 小工具 / homelab 实验工作区。**本文件是索引**：只�
 | [docs/status.md](docs/status.md) | 进行中的想法与落点 |
 | `k3s-lab/AGENTS.md` | 服务索引、镜像拉取 SOP、环境红线 |
 | 各仓库自己的 `AGENTS.md` / `README.md` | 项目级操作细节 |
-
-## 文档规则
-
-任何 `AGENTS.md` 只写**可直接执行的动作与判定条件**（去哪、跑什么、什么算完成）。
-解释、示例、历史、长表格一律拆到同目录 `docs/` 下的 reference，`AGENTS.md` 只留一行指针。
