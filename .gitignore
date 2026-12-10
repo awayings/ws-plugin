@@ -1,0 +1,40 @@
+# ws-plugin 工作区根仓库 —— 只跟踪工作区级规则文档（AGENTS.md / .gitignore）。
+# 下面每一项都是它自己的独立 git 仓库（双层 git），根仓库只忽略、绝不跟踪。
+# 新增项目目录时：先在这里加一行，再 git init 那个目录。
+
+/ai-agent-handbook/
+/deepseek-harness/
+/dsh-context/
+/dsh-gantt/
+/dsh-media-desk/
+/dsh-superagent-prototype/
+/dsh-synapse/
+/dsh-voice-mode/
+/dsh-worktable/
+/goldbach-proofs/
+/k3s-lab/
+/last30days-skill-cn/
+
+# 非仓库目录
+/infra/
+/p2/
+/自媒体工作台/
+/.agents/
+
+# 临时、缓存、工具产物
+/.tmp/
+/.tmp-backup/
+/.worktrees/
+/.npm-cache/
+/.pnpm-store/
+/.dsh-sandbox-media/
+/.restart-dsh-web.log
+/.tmp-scan*.cjs
+*.log
+.DS_Store
+
+# 兜底：根目录下只放行白名单里的文件，其余一律不入库（防止误提交几 GB 的仓库副本）。
+# 新增要跟踪的文档时，在这里补一行 !/xxx。
+/*
+!/.gitignore
+!/AGENTS.md
