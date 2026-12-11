@@ -47,6 +47,8 @@ DSH 插件 / 小工具 / homelab 实验工作区。本文件是索引：去哪�
   `create.sh` / `destroy.sh` + `README.md`；镜像走 Harbor 中转 SOP。
 - 纯静态产物（报告 / 画廊 / 评测站）走 NFS `nfs.zheye.home`，不新起 nginx。
 - 进 `k3s-lab/` 改东西前先 `git pull --rebase`（宿主机另有一份克隆，见 [docs/git.md](docs/git.md)）。
+- **改完就提交**：一个意图一个提交，做完立刻 commit，不攒跨轮改动；提交前 `git status --short`
+  确认只含这次意图的文件。根仓与子仓各自提交。规则见 [docs/git.md](docs/git.md)。
 - 新增项目目录：先在根 `.gitignore` 加一行，再 `git init`。
 - 收尾回答「值不值得用 / 成本 / 坑 / 下一步」，写进该应用目录的 `README.md`。
 
