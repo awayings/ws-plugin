@@ -14,6 +14,7 @@ DSH 插件 / 小工具 / homelab 实验工作区。本文件是索引：去哪�
 | `dsh-context/` `dsh-worktable/` `dsh-media-desk/` `dsh-synapse/` `dsh-superagent-prototype/` | 上游插件与研究原型 | 上游，只读 |
 | `last30days-skill-cn/` `ai-agent-handbook/` | 技能与阅读材料 | 上游，只读 |
 | `goldbach-proofs/` | 独立数学项目，与插件线无关 | 上游，只读 |
+| `orca/` | 多 bot 编排器（Electron 单仓，浅克隆） | 上游，只读 |
 
 上游仓库不改代码，要改走 issue / PR。完整表格与非仓库目录见 [docs/repos.md](docs/repos.md)。
 
@@ -57,7 +58,8 @@ DSH 插件 / 小工具 / homelab 实验工作区。本文件是索引：去哪�
 | 文件 | 内容 |
 |---|---|
 | [docs/workflow.md](docs/workflow.md) | 从想法到结论的流程、调研渠道、验证标准、案例 |
-| [docs/repos.md](docs/repos.md) | 12 个仓库的来源与用途、非仓库目录、可见性记录 |
+| [docs/repos.md](docs/repos.md) | 13 个仓库的来源与用途、非仓库目录、可见性记录 |
+| [docs/network.md](docs/network.md) | 克隆 / 下载 GitHub 大仓库：代理与镜像实测速度、浅克隆与 ETA 估算；拉大仓库前读 |
 | [docs/git.md](docs/git.md) | 两层 git 结构、对 CWD 的影响、多端克隆 |
 | [docs/status.md](docs/status.md) | 进行中的想法与落点 |
 | [docs/memory.md](docs/memory.md) | 记忆五轨分工、落盘路径、待确认队列；写记忆前读 |

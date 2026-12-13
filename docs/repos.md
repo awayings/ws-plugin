@@ -28,6 +28,7 @@
 | `last30days-skill-cn/` | Skill：全网热榜 + 近 30 天跨平台研究 | `Jesseovo/last30days-skill-cn` |
 | `ai-agent-handbook/` | 阿里《AI Agent 手册》，阅读材料 | `aliyun/ai-agent-handbook` |
 | `goldbach-proofs/` | 数学猜想协作平台（独立项目，4.1G，与插件线无关） | `CGandGameEngineLearner/goldbach-proofs` |
+| `orca/` | Orca：用自己的订阅跑一群 bot（Claude Code / Codex / Grok）的编排器，Electron 单仓（`src` 3.1 万文件）；**浅克隆** `--depth 1`，要历史先 `git fetch --unshallow` | `stablyai/orca` |
 
 ## 非仓库目录
 
