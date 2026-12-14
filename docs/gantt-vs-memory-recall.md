@@ -89,3 +89,20 @@
 | key（ws-plugin 5 条） | dsh-gantt/docs/（正文）+ AGENTS.md 一行指针 |
 | project / daily | 停写；224KB 旧账归档不迁移 |
 | SUGGESTIONS（63 条） | 人工捞一遍：有价值 → docs，其余废弃 |
+
+## 拍板与执行（2026-12-14）
+
+老板拍板**方案 A**（完全停用 dsh-memory-evolve），当日执行：
+
+- **profile**：`/data/dsh-home/profiles/web/package.json` 移出 dependencies 与
+  `dsh.profile.bundles`，`pnpm install` 已刷新 node_modules；插件随下一次宿主重启
+  （3.3 部署）真正卸载。cron 已核对无 memory 工具依赖。
+- **全局内容迁移**：MEMORY.md 的 AGENTS.md 文档规则定稿进根 AGENTS.md「文档怎么写」；
+  USER 轨人格经核对已被根 SOUL/USER 完整覆盖，未迁移；KEY 五条经核对已被
+  dsh-gantt docs 覆盖，唯一缺文的 tools.register 接收者教训补进 development.md
+  Troubleshooting（commit 7447d93）。
+- **63 条 SUGGESTIONS 分诊**：活事实迁入 docs/dsh-ops.md（插件装卸/preset/技能目录/
+  客户端 API/voice-mode/lazy-tools/claude 无头/小红书）、docs/network.md（HF 镜像、
+  ghcr 镜像）、k3s-lab goofish README（查价速取）；其余判定已覆盖（gantt schema/
+  部署、lazy-tools fork README、根 TOOLS/AGENTS、本报告）或过时（siyuan 已挪 preset、
+  1.8.10 编号坑、memory 插件自述）。历史文件原样归档，不删。

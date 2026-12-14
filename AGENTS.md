@@ -30,11 +30,11 @@ DSH 插件 / 小工具 / homelab 实验工作区。本文件是索引：去哪�
   自研是兜底，选它时说清现成的哪一点不匹配。
 - **权衡成本再选路**：部署形态、运维复杂度、花钱、时间一起算，一步能到不走三步。
 - **有前瞻性但不过度设计**：留扩展点，不提前造用不上的抽象。
-- **沉淀复利**：同一件事手动做到第三遍就沉淀。第 0 级是 memory——稳定偏好、约定、
-  决策、踩坑立即写入（一句话结论，不放正文）；再往上是「脚本 → 插件 → 工作台」
-  逐级升级。每轮收尾顺手把可复用片段摘走（命令进脚本、流程进 docs、交互进插件）。
-  日拱一卒。判定与落点见 [docs/workflow.md](docs/workflow.md) 的「沉淀」一节，
-  记忆分轨与写入规则见 [docs/memory.md](docs/memory.md)。
+- **沉淀复利**：同一件事手动做到第三遍就沉淀。第 0 级是文件——稳定偏好、约定、
+  决策、踩坑立即落盘（一句话结论 + 去哪看，正文进 docs）；再往上是「脚本 → 插件 →
+  工作台」逐级升级。每轮收尾顺手把可复用片段摘走（命令进脚本、流程进 docs、交互进
+  插件）。日拱一卒。判定与落点见 [docs/workflow.md](docs/workflow.md) 的「沉淀」一节，
+  记忆体系现状见 [docs/memory.md](docs/memory.md)。
 - **动手程度跟着请求力度走**：说「先看看方案」就只调研不装不改；没说清时先给
   方案对比再问要不要动手，不产生副作用。
 
@@ -64,7 +64,8 @@ DSH 插件 / 小工具 / homelab 实验工作区。本文件是索引：去哪�
 | [docs/repos.md](docs/repos.md) | 13 个仓库的来源与用途、非仓库目录、可见性记录 |
 | [docs/network.md](docs/network.md) | 克隆 / 下载 GitHub 大仓库：代理与镜像实测速度、浅克隆与 ETA 估算；拉大仓库前读 |
 | [docs/git.md](docs/git.md) | 两层 git 结构、对 CWD 的影响、多端克隆 |
+| [docs/dsh-ops.md](docs/dsh-ops.md) | DSH profile / 插件 / preset / 客户端运维事实；动 profile、装卸插件时读 |
 | [docs/status.md](docs/status.md) | 进行中的想法与落点 |
-| [docs/memory.md](docs/memory.md) | 记忆五轨分工、落盘路径、待确认队列；写记忆前读 |
+| [docs/memory.md](docs/memory.md) | 记忆插件停用记录与知识去向；查旧记忆下落时读 |
 | `k3s-lab/AGENTS.md` | 服务索引、镜像拉取 SOP、环境红线 |
 | 各仓库自己的 `AGENTS.md` / `README.md` | 项目级操作细节 |

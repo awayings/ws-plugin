@@ -1,35 +1,34 @@
-# 记忆：写什么、写到哪一轨、落在哪个文件
+# 记忆：dsh-memory-evolve 已停用（2026-12-14，方案 A）
 
-DSH 记忆由 `dsh-memory-evolve` 插件提供，跨会话注入。记忆文件**不在本仓库**，
-落盘在 `/data/dsh-home/memories/`（不进 git，改记忆只用 `memory` 工具，别手改文件）。
+对比研判见 [gantt-vs-memory-recall.md](gantt-vs-memory-recall.md)。老板拍板停用：
+注入面任务无关（每轮 2.6–6.5 KB）、KEY 确认队列积压 63 条无人处理、与甘特聚焦注入
+双轨重复。跨会话 / 跨工作区召回统一走甘特（focus 链路 + `task_events` 轨迹 +
+`knowledge_entries`）。
 
-## 五轨分工
+## 知识去向（新写入规则）
 
-| 轨 | 存什么 | 何时注入 | 文件 |
-|---|---|---|---|
-| `user` | 用户是谁：偏好、习惯、沟通方式 | 每回合 | `memories/USER.md` |
-| `memory` | 全局环境 / 工具 / 惯例（跨项目） | 每回合 | `memories/MEMORY.md` |
-| `key` | 当前项目约定、决策、架构、踩坑（可按分支限定） | 每回合（摘要） | `memories/projects/<sha1(cwd)[:12]>/KEY.md` |
-| `project` | 本项目逐轮进展日志 | 按需读 | 同项目目录 `MEMORY.md` |
-| `daily` | 今天做了什么、临场观察 | 按需读 | `memories/daily/YYYY-MM-DD.md` |
+| 内容 | 落点 |
+|---|---|
+| 人格、称呼、说话方式 | 根 `IDENTITY.md` / `SOUL.md` / `USER.md`（常驻文件层） |
+| 全局规则、路由 | 根 `AGENTS.md`（常驻，只写可执行动作） |
+| dev 域运维事实、踩坑 | 本目录参考文件（[dsh-ops.md](dsh-ops.md)、[network.md](network.md) 等） |
+| 各仓项目事实 | 各仓自己的 `docs/` / `README.md` |
+| 任务过程结论、跨会话任务上下文 | 甘特轨迹（每轮 summary）与 gantt knowledge（gantt-long-run preset） |
 
-本项目目录：`memories/projects/ab59bdbac583/`（= `sha1("/data/home/ws-plugin")` 前 12 位；
-工作目录变了就是另一个目录）。个人空间的同套分层见 `/data/home/personal/AGENTS.md` 的「规矩」。
+## 历史数据（只读归档，勿再写入）
 
-## 写入门槛（沉淀第 0 级）
+`/data/dsh-home/memories/` 原样保留：`MEMORY.md` / `USER.md` /
+`projects/*/KEY.md` / `daily/`。`SUGGESTIONS.jsonl` 63 条已于 2026-12-14 分诊
+完毕——有价值条目迁入本目录与各仓 docs（dsh-ops.md / network.md / k3s-lab
+goofish README / dsh-gantt development.md），其余判定为已覆盖、过时或随插件失效，
+文件不再处理。USER 轨人格条目经核对已被根 `SOUL.md` / `USER.md` 完整覆盖，未迁移；
+KEY 轨五条经核对已被 dsh-gantt docs 覆盖。
 
-- **稳定事实** → `user` / `key`：偏好、约定、决策、踩坑、路径、命令。判据：下次会话不知道它就会走错路。
-- **跨项目通用** → `memory`：插件行为、工具用法、环境状态。
-- **逐轮进展 / 一次性观察** → `daily` + `project`，每轮收尾各一条，不写完整回复。
-- **不写**：聊天过程、试错路径、能从仓库文件直接读到的大段内容——记忆里放「去哪看」的指针，正文进 `docs/` 或 `README.md`。
+## 停用状态
 
-## 确认与归档
-
-`key` 写入必须过确认：模型 `add` 后进 `/data/dsh-home/memories/SUGGESTIONS.jsonl`，
-用户在「记忆」Tab 采纳后才进 `KEY.md`（拒绝即消失）。归档用 `archive`，原文进
-`MEMORY-archive.md` / `USER-archive.md` / `KEY-archive.md`，随时可移回。
-
-## 与其它沉淀级的关系
-
-memory 是第 0 级：**一句话结论进记忆，正文进仓库**。命令进脚本、流程进 `docs/`、
-交互进插件 / 工作台，见 [workflow.md](workflow.md) 的「沉淀」一节。
+- profile：`/data/dsh-home/profiles/web/package.json` 已于 2026-12-14 移出
+  dependencies 与 `dsh.profile.bundles`，pnpm install 已刷新；插件随下一次宿主
+  重启（3.3 部署）真正卸载，重启后新会话不再有 memory 工具与「两步收尾」注入段。
+- 同插件提供的 `de_notify` / `de_channel_send` / `dtodo` / `skill_manage` 一并
+  消失：通知改走 cron（已核对无依赖）、待办并进甘特、技能管理直接改
+  `~/.agents/skills` 文件。

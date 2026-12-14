@@ -8,7 +8,7 @@
 | 显卡目标 | < ¥7,000，24G 显存，等价格到位（"支持 strata 优化" 含义待确认） | — |
 | LLM 评测（SWE-bench + three.js） | 已发布静态站 `nfs.zheye.chat/bench/` | `k3s-lab/llm-bench/` |
 | 论文检索通道 | 未验证，仅记录（见 [workflow.md](workflow.md) Phase 1） | — |
-| memory-evolve 去留（vs dsh-gantt 聚焦注入） | 对比报告已产出：任务键召回已实证跨会话/跨工作区，建议停 memory 注入面、全局内容上移文件层；等老板在方案 A（停插件）/ B（只关注入+写入）间拍板，并确认 de_notify / de_channel_send / dtodo / skill_manage 是否在用 | [gantt-vs-memory-recall.md](gantt-vs-memory-recall.md) |
+| memory-evolve 去留（vs dsh-gantt 聚焦注入） | **已拍板执行（2026-12-14，方案 A）**：插件移出 profile（pnpm install 已刷，卸载随 3.3 部署重启生效）；全局记忆迁入文件层，63 条积压分诊完毕；de_notify / de_channel_send / dtodo / skill_manage 四工具面随插件消失，cron 已核对无依赖 | [gantt-vs-memory-recall.md](gantt-vs-memory-recall.md) |
 
 ## 下一步（等用户决定）
 
