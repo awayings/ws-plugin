@@ -29,6 +29,11 @@
 
 - preset 之间无继承：新建 = 整份复制目标 preset 的 plugins 列表再增删
   （「日志模式」= standard 副本 + mcp-client）。
+- standard preset 的声明在 bundle 层 `dsh-web-app/presets/standard.patch.yml`
+  （行 id `preset-standard`）；host 级 compaction / delegation 等行被 Web 主 patch
+  `disabled: true`，实际实例全住 preset 行内，且 preset 行内嵌套行不可直接按 id
+  patch（loader 只递归 group 行）。改法与 compaction 25% 压力线见
+  [session-token-forensics.md](session-token-forensics.md)。
 - preset 内裸 `mcp-client` 行必须 `expandTemplates: true`（否则 `${credential:}`
   不解析）且 `inject: [credentials]`（否则启动期同步判空抛错，整个 preset 在 roster
   显示「加载失败」；排查 POST `/api/agentPresets/list` 读 `presets[].broken`）。

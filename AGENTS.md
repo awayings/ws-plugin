@@ -67,5 +67,6 @@ DSH 插件 / 小工具 / homelab 实验工作区。本文件是索引：去哪�
 | [docs/dsh-ops.md](docs/dsh-ops.md) | DSH profile / 插件 / preset / 客户端运维事实；动 profile、装卸插件时读 |
 | [docs/status.md](docs/status.md) | 进行中的想法与落点 |
 | [docs/memory.md](docs/memory.md) | 记忆插件停用记录与知识去向；查旧记忆下落时读 |
+| [docs/session-token-forensics.md](docs/session-token-forensics.md) | 长会话吃 token 的实测账本 + 大窗口模型 25% 压缩压力线；会话暴涨 / 成本异常 / 调压缩策略时先读 |
 | `k3s-lab/AGENTS.md` | 服务索引、镜像拉取 SOP、环境红线 |
 | 各仓库自己的 `AGENTS.md` / `README.md` | 项目级操作细节 |
